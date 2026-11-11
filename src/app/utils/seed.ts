@@ -4,6 +4,7 @@ import { Role } from "../../generated/prisma/enums";
 import config from "../config";
 import { prisma } from "../lib/prisma";
 import { AppError } from "./AppError";
+import logger from "../logger";
 
 export const seedSuperAdmin = async () => {
 	try {
@@ -14,7 +15,7 @@ export const seedSuperAdmin = async () => {
 		});
 
 		if (isSuperAdminExist) {
-			console.log("Super Admin Already Exists!");
+			logger.info("Super Admin Already Exists!");
 			return;
 		}
 
@@ -45,9 +46,9 @@ export const seedSuperAdmin = async () => {
 			},
 		});
 
-		console.log("Super Admin Created : ", superAdmin);
+		logger.info("Super Admin Created : ", superAdmin);
 	} catch (error) {
-		console.log("Error Seeding Super Admin : ", error);
+		console.error("Error Seeding Super Admin : ", error);
 
 		await prisma.user.delete({
 			where: {
@@ -66,7 +67,7 @@ export const seedAdmin = async () => {
 		});
 
 		if (isAdminExist) {
-			console.log("Admin Already Exists!");
+			logger.info("Admin Already Exists!");
 			return;
 		}
 
@@ -103,9 +104,9 @@ export const seedAdmin = async () => {
 				},
 			},
 		});
-		console.log("Admin Created : ", admin);
+		logger.info("Admin Created : ", admin);
 	} catch (error) {
-		console.log("Error Seeding Admin : ", error);
+		console.error("Error Seeding Admin : ", error);
 
 		await prisma.user.delete({
 			where: {
@@ -124,7 +125,7 @@ export const seedTesterTechnician = async () => {
 		});
 
 		if (isTesterTechnicianExist) {
-			console.log("Tester Technician Already Exists!");
+			logger.info("Tester Technician Already Exists!");
 			return;
 		}
 
@@ -165,9 +166,9 @@ export const seedTesterTechnician = async () => {
 				},
 			},
 		});
-		console.log("Tester Technician Created : ", testerTechnician);
+		logger.info("Tester Technician Created : ", testerTechnician);
 	} catch (error) {
-		console.log("Error Seeding Tester Technician : ", error);
+		console.error("Error Seeding Tester Technician : ", error);
 
 		await prisma.user.delete({
 			where: {
@@ -184,7 +185,7 @@ export const seedTesterVendor = async () => {
 		});
 
 		if (existingVendor) {
-			console.log("Tester Vendor Already Exists!");
+			logger.info("Tester Vendor Already Exists!");
 			return;
 		}
 
@@ -193,7 +194,7 @@ export const seedTesterVendor = async () => {
 		});
 
 		if (!technician) {
-			console.log("Tester Technician not found, skipping vendor seed.");
+			logger.info("Tester Technician not found, skipping vendor seed.");
 			return;
 		}
 
@@ -216,8 +217,8 @@ export const seedTesterVendor = async () => {
 			},
 		});
 
-		console.log("Tester Vendor Created : ", vendor);
+		logger.info("Tester Vendor Created : ", vendor);
 	} catch (error) {
-		console.log("Error Seeding Tester Vendor : ", error);
+		console.error("Error Seeding Tester Vendor : ", error);
 	}
 };

@@ -1,0 +1,8 @@
+model AssistantEmbedding {
+  id        String   @id
+  content   String?
+  metadata  Json?
+  embedding Unsupported("vector")
+
+  @@map("assistant_embeddings")
+}

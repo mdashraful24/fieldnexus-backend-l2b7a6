@@ -106,7 +106,7 @@ In plain words: instead of a company manually juggling hundreds of technicians w
 | Package | Purpose |
 |---------|---------|
 | `prisma` | Prisma CLI (migrations, schema management) |
-| `tsup` | Bundle the app to `dist/` for production (`npm run build`) |
+| `tsup` | Bundle the app to `dist/` for production (`bun run build`) |
 | `tsx` | Run TypeScript directly in development |
 | `typescript` | Type checking & compilation |
 | `@biomejs/biome` | Linting + formatting |
@@ -118,7 +118,7 @@ In plain words: instead of a company manually juggling hundreds of technicians w
 
 ### Prerequisites
 
-- **Node.js** (v18 or newer) — <https://nodejs.org>
+- **Bun** (v1.4.2, this project's package manager) — <https://bun.sh>
 - **PostgreSQL** — <https://www.postgresql.org>
 - **Redis** — <https://redis.io>
 - **Postman** (to test the API) — <https://www.postman.com>
@@ -129,7 +129,7 @@ In plain words: instead of a company manually juggling hundreds of technicians w
 ```bash
 git clone <your-repo-url> field-nexus-backend
 cd field-nexus-backend
-npm install
+bun install
 ```
 
 ### Step 2 — Configure environment
@@ -145,13 +145,13 @@ Key settings: `DATABASE_URL`, `REDIS_*`, `JWT_*`, `SMTP_*` / `EMAIL_SENDER`, `CL
 ### Step 3 — Create the database schema
 
 ```bash
-npx prisma migrate dev
+bunx prisma migrate dev
 ```
 
 ### Step 4 — Start the server
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 You should see:
@@ -174,12 +174,12 @@ On first start the server **auto-seeds**: one Super Admin, one Admin, one Tester
 
 | Command | Description |
 |---------|-------------|
-| `npm run dev` | Start the server in development mode (auto-reload) |
-| `npm run build` | Bundle the TypeScript source to `dist/` (tsup; not a type-check — run TypeScript separately if needed) |
-| `npm start` | Run the compiled production build |
-| `npm run lint:check` / `lint:fix` | Check / auto-fix code with Biome |
-| `npm run format:check` / `format:fix` | Check / auto-format code with Biome |
-| `npx prisma studio` | Open a visual database browser |
+| `bun run dev` | Start the server in development mode (auto-reload) |
+| `bun run build` | Bundle the TypeScript source to `dist/` (tsup; not a type-check — run TypeScript separately if needed) |
+| `bun start` | Run the compiled production build |
+| `bun run lint:check` / `lint:fix` | Check / auto-fix code with Biome |
+| `bun run format:check` / `format:fix` | Check / auto-format code with Biome |
+| `bunx prisma studio` | Open a visual database browser |
 
 ---
 

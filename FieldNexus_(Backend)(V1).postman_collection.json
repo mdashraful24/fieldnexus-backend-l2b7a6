@@ -2247,6 +2247,96 @@
       "description": "Notification management endpoints"
     },
     {
+      "name": "Chat",
+      "item": [
+        {
+          "name": "Send Chat Message (New Session)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"I need an electrician in Chattogram this weekend.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat"
+              ]
+            },
+            "description": "RAG-powered assistant chat. Public - no auth required. Omit sessionId to start a new conversation; the response returns a sessionId you can reuse to continue it. Message must be 1-1000 characters."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"statusCode\": 200,\n    \"message\": \"Chat Reply generated successfully\",\n    \"data\": {\n        \"sessionId\": \"c3f8a2d1-6b47-4e90-8a15-2d9f7c4b6e31\",\n        \"answer\": \"Here are vendors that can help with electrical work in Chattogram:\\n\\n- **Chattogram Electrical Services** serves Chattogram, Cox's Bazar and Feni with a 4.6/5 rating.\\n\\nOpen the vendor's profile to book a service.\",\n        \"vendors\": [\n            {\n                \"id\": \"5c1e8b3a-7f4d-4e92-a1b6-3d0c9e8f2a77\",\n                \"name\": \"Chattogram Electrical Services\",\n                \"serviceAreas\": \"Chattogram, Cox's Bazar, Feni\",\n                \"rating\": 4.6\n            }\n        ],\n        \"serviceCategories\": [\n            {\n                \"id\": \"2a9d5f70-6c1b-4d2e-8f3a-9b4e6c1d7a05\",\n                \"name\": \"Electrical Repair & Installation\",\n                \"basePrice\": \"1200\"\n            }\n        ]\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Send Chat Message (Continue Session)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"message\": \"Do they also cover Cox's Bazar?\",\n    \"sessionId\": \"c3f8a2d1-6b47-4e90-8a15-2d9f7c4b6e31\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "chat"
+              ]
+            },
+            "description": "Continue an existing conversation by passing the sessionId returned from a previous chat response. Conversation history is stored in Redis for 1 hour. Public - no auth required."
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"statusCode\": 200,\n    \"message\": \"Chat Reply generated successfully\",\n    \"data\": {\n        \"sessionId\": \"c3f8a2d1-6b47-4e90-8a15-2d9f7c4b6e31\",\n        \"answer\": \"Yes. **Chattogram Electrical Services** lists Cox's Bazar among its service areas, along with Chattogram and Feni.\",\n        \"vendors\": [\n            {\n                \"id\": \"5c1e8b3a-7f4d-4e92-a1b6-3d0c9e8f2a77\",\n                \"name\": \"Chattogram Electrical Services\",\n                \"serviceAreas\": \"Chattogram, Cox's Bazar, Feni\",\n                \"rating\": 4.6\n            }\n        ],\n        \"serviceCategories\": []\n    }\n}"
+            }
+          ]
+        }
+      ],
+      "description": "RAG-powered assistant chat endpoints. Answers are generated from indexed vendor and service-category data; no authentication is required."
+    },
+    {
       "name": "Demo Data",
       "item": [
         {

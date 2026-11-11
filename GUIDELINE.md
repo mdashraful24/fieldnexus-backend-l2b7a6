@@ -143,7 +143,7 @@ cd C:\Projects\Level-02\Assignments\New folder\l2b7-assignment-06
 Run this command — it downloads all the "ingredients" the project needs:
 
 ```
-npm install
+bun install
 ```
 
 ### Step 4 — Create your settings file (`.env`)
@@ -157,7 +157,7 @@ npm install
 Run this command to build the database structure:
 
 ```
-npx prisma migrate dev
+bunx prisma migrate dev
 ```
 
 (If it asks for a name, type something like `init`.)
@@ -173,7 +173,7 @@ Your project is now set up. Move on to [How to Start the Server](#7-how-to-start
 In the terminal, inside the project folder, run:
 
 ```
-npm run dev
+bun run dev
 ```
 
 A message should appear saying the server is on (usually on port **5000**). You'll also see messages like:
@@ -530,12 +530,12 @@ src/
 
 | Command | What it does |
 |---------|--------------|
-| `npm run dev` | Start the server in development mode (auto-restarts on change) |
-| `npm run build` | Type-check and compile the code |
-| `npm run lint:check` / `lint:fix` | Check / fix code style with Biome |
-| `npm run format:check` / `format:fix` | Check / fix code formatting with Biome |
-| `npx prisma migrate dev` | Apply schema changes to the dev database |
-| `npx prisma studio` | Open a visual database browser |
+| `bun run dev` | Start the server in development mode (auto-restarts on change) |
+| `bun run build` | Type-check and compile the code |
+| `bun run lint:check` / `lint:fix` | Check / fix code style with Biome |
+| `bun run format:check` / `format:fix` | Check / fix code formatting with Biome |
+| `bunx prisma migrate dev` | Apply schema changes to the dev database |
+| `bunx prisma studio` | Open a visual database browser |
 
 ### A few things to remember
 
@@ -546,6 +546,6 @@ src/
 - **Secrets**: never commit `.env`. Only `.env.example` is committed.
 - Run **lint and build** before finishing any change:
   ```
-  npm run lint:check
-  npm run build
+  bun run lint:check
+  bun run build
   ```
