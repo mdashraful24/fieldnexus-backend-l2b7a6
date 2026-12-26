@@ -1,5 +1,5 @@
 import cron from "node-cron";
-import { reIndexAllForChat } from "../modules/chat/chat.indexer";
+// import { reIndexAllForChat } from "../modules/chat/chat.indexer";
 import { prisma } from "./prisma";
 import logger from "../logger";
 
@@ -31,18 +31,18 @@ export const deleteUnverifiedAccounts = async () => {
 	});
 };
 
-export const reindexChatEmbeddings = async () => {
-	cron.schedule("*/30 * * * *", async () => {
-		try {
-			const count = await reIndexAllForChat();
-			logger.info(
-				`Cron: re-index ${count} vendors and service categories for the chatbot`,
-			);
-		} catch (error) {
-			console.error(
-				"Cron Job: failed to re-index vendors and service categories for the chatbot",
-				error,
-			);
-		}
-	});
-};
+// export const reindexChatEmbeddings = async () => {
+// cron.schedule("*/30 * * * *", async () => {
+// try {
+// const count = await reIndexAllForChat();
+// logger.info(
+// `Cron: re-index ${count} vendors and service categories for the chatbot`,
+// );
+// } catch (error) {
+// console.error(
+// "Cron Job: failed to re-index vendors and service categories for the chatbot",
+// error,
+// );
+// }
+// });
+// };

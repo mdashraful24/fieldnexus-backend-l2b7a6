@@ -14,7 +14,7 @@ import { notFound } from "./app/middlewares/notFound";
 import { appLimiter } from "./app/middlewares/rateLimit";
 import { AdminRoutes } from "./app/modules/admin/admin.route";
 import { AuthRoutes } from "./app/modules/auth/auth.route";
-import { ChatRoutes } from "./app/modules/chat/chat.route";
+// import { ChatRoutes } from "./app/modules/chat/chat.route";
 import { ContactRoutes } from "./app/modules/contact/contact.route";
 import { NotificationRoutes } from "./app/modules/notification/notification.route";
 import { PaymentRoutes } from "./app/modules/payment/payment.route";
@@ -66,7 +66,7 @@ app.use(`${API_PREFIX}/super-admin`, SuperAdminRoutes);
 app.use(`${API_PREFIX}/technician-applications`, TechnicianApplicationRoutes);
 
 // RAG implemented chat routes
-app.use(`${API_PREFIX}/chat`, ChatRoutes);
+// app.use(`${API_PREFIX}/chat`, ChatRoutes);
 
 // Default route
 app.get("/", (req: Request, res: Response) => {

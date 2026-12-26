@@ -3,7 +3,7 @@ import type { VendorWhereInput } from "../../../generated/prisma/models";
 import type { IQuery } from "../../interfaces";
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../utils/AppError";
-import { upsertVendorEmbedding } from "../chat/chat.indexer";
+// import { upsertVendorEmbedding } from "../chat/chat.indexer";
 import type {
 	IAddVendorMemberPayload,
 	IChangeVendorStatusPayload,
@@ -34,9 +34,9 @@ const createVendor = async (payload: ICreateVendorPayload) => {
 		},
 	});
 
-	upsertVendorEmbedding(vendor.id).catch((error) =>
-		console.error("Chat: failed to index vendor", error),
-	);
+	// upsertVendorEmbedding(vendor.id).catch((error) =>
+	// console.error("Chat: failed to index vendor", error),
+	// );
 
 	return vendor;
 };
@@ -202,9 +202,9 @@ const updateVendor = async (
 		},
 	});
 
-	upsertVendorEmbedding(vendorId).catch((error) =>
-		console.error("Chat: failed to index vendor", error),
-	);
+	// upsertVendorEmbedding(vendorId).catch((error) =>
+	// console.error("Chat: failed to index vendor", error),
+	// );
 
 	return updatedVendor;
 };
@@ -226,9 +226,9 @@ const deleteVendor = async (vendorId: string) => {
 		},
 	});
 
-	upsertVendorEmbedding(vendorId).catch((error) =>
-		console.error("Chat: failed to index vendor", error),
-	);
+	// upsertVendorEmbedding(vendorId).catch((error) =>
+	// console.error("Chat: failed to index vendor", error),
+	// );
 
 	return null;
 };
@@ -257,9 +257,9 @@ const restoreVendor = async (vendorId: string) => {
 		},
 	});
 
-	upsertVendorEmbedding(vendorId).catch((error) =>
-		console.error("Chat: failed to index vendor", error),
-	);
+	// upsertVendorEmbedding(vendorId).catch((error) =>
+	// console.error("Chat: failed to index vendor", error),
+	// );
 
 	return restoredVendor;
 };
@@ -290,9 +290,9 @@ const changeVendorStatus = async (
 		data: { status: payload.status },
 	});
 
-	upsertVendorEmbedding(vendorId).catch((error) =>
-		console.error("Chat: failed to index vendor", error),
-	);
+	// upsertVendorEmbedding(vendorId).catch((error) =>
+	// console.error("Chat: failed to index vendor", error),
+	// );
 
 	return updatedVendor;
 };
@@ -343,9 +343,9 @@ const addMember = async (
 				},
 			});
 
-			upsertVendorEmbedding(vendorId).catch((error) =>
-				console.error("Chat: failed to index vendor", error),
-			);
+			// upsertVendorEmbedding(vendorId).catch((error) =>
+			// console.error("Chat: failed to index vendor", error),
+			// );
 
 			return restored;
 		}
@@ -372,9 +372,9 @@ const addMember = async (
 			},
 		});
 
-		upsertVendorEmbedding(vendorId).catch((error) =>
-			console.error("Chat: failed to index vendor", error),
-		);
+		// upsertVendorEmbedding(vendorId).catch((error) =>
+		// console.error("Chat: failed to index vendor", error),
+		// );
 
 		return reactivated;
 	}
@@ -396,9 +396,9 @@ const addMember = async (
 		},
 	});
 
-	upsertVendorEmbedding(vendorId).catch((error) =>
-		console.error("Chat: failed to index vendor", error),
-	);
+	// upsertVendorEmbedding(vendorId).catch((error) =>
+	// console.error("Chat: failed to index vendor", error),
+	// );
 
 	return member;
 };
@@ -470,9 +470,9 @@ const removeMember = async (vendorId: string, technicianId: string) => {
 		},
 	});
 
-	upsertVendorEmbedding(vendorId).catch((error) =>
-		console.error("Chat: failed to index vendor", error),
-	);
+	// upsertVendorEmbedding(vendorId).catch((error) =>
+	// console.error("Chat: failed to index vendor", error),
+	// );
 
 	return null;
 };
@@ -518,9 +518,9 @@ const restoreMember = async (vendorId: string, technicianId: string) => {
 		},
 	});
 
-	upsertVendorEmbedding(vendorId).catch((error) =>
-		console.error("Chat: failed to index vendor", error),
-	);
+	// upsertVendorEmbedding(vendorId).catch((error) =>
+	// console.error("Chat: failed to index vendor", error),
+	// );
 
 	return restoredMember;
 };

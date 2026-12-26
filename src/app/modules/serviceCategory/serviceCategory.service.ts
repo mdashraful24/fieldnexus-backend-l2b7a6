@@ -3,7 +3,7 @@ import type { ServiceCategoryWhereInput } from "../../../generated/prisma/models
 import type { IQuery } from "../../interfaces";
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../utils/AppError";
-import { upsertServiceCategoryEmbedding } from "../chat/chat.indexer";
+// import { upsertServiceCategoryEmbedding } from "../chat/chat.indexer";
 import type {
 	ICreateServiceCategoryPayload,
 	IUpdateServiceCategoryPayload,
@@ -31,9 +31,9 @@ const createServiceCategory = async (
 		},
 	});
 
-	upsertServiceCategoryEmbedding(category.id).catch((error) =>
-		console.error("Chat: failed to index service category", error),
-	);
+	// upsertServiceCategoryEmbedding(category.id).catch((error) =>
+	// console.error("Chat: failed to index service category", error),
+	// );
 
 	return category;
 };
@@ -164,9 +164,9 @@ const updateServiceCategory = async (
 		},
 	});
 
-	upsertServiceCategoryEmbedding(categoryId).catch((error) =>
-		console.error("Chat: failed to index service category", error),
-	);
+	// upsertServiceCategoryEmbedding(categoryId).catch((error) =>
+	// console.error("Chat: failed to index service category", error),
+	// );
 
 	return updatedCategory;
 };
@@ -188,9 +188,9 @@ const deleteServiceCategory = async (categoryId: string) => {
 		},
 	});
 
-	upsertServiceCategoryEmbedding(categoryId).catch((error) =>
-		console.error("Chat: failed to index service category", error),
-	);
+	// upsertServiceCategoryEmbedding(categoryId).catch((error) =>
+	// console.error("Chat: failed to index service category", error),
+	// );
 
 	return null;
 };
@@ -220,9 +220,9 @@ const restoreServiceCategory = async (categoryId: string) => {
 		},
 	});
 
-	upsertServiceCategoryEmbedding(categoryId).catch((error) =>
-		console.error("Chat: failed to index service category", error),
-	);
+	// upsertServiceCategoryEmbedding(categoryId).catch((error) =>
+	// console.error("Chat: failed to index service category", error),
+	// );
 
 	return restoredCategory;
 };

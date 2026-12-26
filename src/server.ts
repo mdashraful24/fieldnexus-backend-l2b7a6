@@ -2,7 +2,7 @@ import app from "./app";
 import config from "./app/config";
 import {
 	deleteUnverifiedAccounts,
-	reindexChatEmbeddings,
+	// reindexChatEmbeddings,
 } from "./app/lib/cron";
 import { transporter } from "./app/lib/nodemailer";
 import { prisma } from "./app/lib/prisma";
@@ -32,7 +32,7 @@ async function main() {
 		await seedTesterVendor();
 
 		await deleteUnverifiedAccounts();
-		await reindexChatEmbeddings();
+		// await reindexChatEmbeddings();
 
 		app.listen(config.port, () => {
 			logger.info(`Example app listening on http://localhost:${config.port}`);
