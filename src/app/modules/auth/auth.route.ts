@@ -48,7 +48,12 @@ router.get(
 
 router.post("/refresh-token", authLimiter, AuthController.refreshToken);
 
-router.post("/google", authLimiter, AuthController.googleLogin);
+router.post(
+	"/google",
+	authLimiter,
+	validateRequest(userAuthValidation.GoogleLoginZodSchema),
+	AuthController.googleLogin,
+);
 
 router.post(
 	"/forgot-password",

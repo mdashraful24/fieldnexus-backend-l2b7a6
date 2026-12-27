@@ -29,7 +29,7 @@ export interface IRequestUser {
 }
 
 export interface IGoogleLoginPayload {
-	idToken: string;
+	accessToken: string;
 }
 
 export interface IForgotPasswordPayload {

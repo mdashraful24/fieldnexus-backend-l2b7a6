@@ -2,7 +2,6 @@ import crypto from "node:crypto";
 import path from "node:path";
 import bcrypt from "bcryptjs";
 import ejs from "ejs";
-import type { TokenPayload } from "google-auth-library";
 import httpStatus from "http-status";
 import type { JwtPayload, SignOptions } from "jsonwebtoken";
 
@@ -12,7 +11,11 @@ import {
 	UserStatus,
 } from "../../../generated/prisma/enums";
 import config from "../../config";
-import { googleClient } from "../../lib/googleAuth";
+import {
+	createUserGoogleClient,
+	googleClient,
+	isGoogleAuthConfigured,
+} from "../../lib/googleAuth";
 import { transporter } from "../../lib/nodemailer";
 import { prisma } from "../../lib/prisma";
 import { redisClient } from "../../lib/redis";
@@ -497,46 +500,79 @@ const refreshToken = async (token: string) => {
 };
 
 const googleLogin = async (payload: IGoogleLoginPayload) => {
-	let googleIdTokenPayload: TokenPayload | null | undefined = null;
+	if (!isGoogleAuthConfigured) {
+		throw new AppError(
+			httpStatus.SERVICE_UNAVAILABLE,
+			"Google sign-in is not configured",
+		);
+	}
+
+	let tokenInfo: Awaited<ReturnType<typeof googleClient.getTokenInfo>>;
+	let profile: {
+		sub?: string;
+		email?: string;
+		email_verified?: boolean;
+		name?: string;
+	};
 
 	try {
-		const ticket = await googleClient.verifyIdToken({
-			idToken: payload.idToken,
-			audience: config.google_client_id,
-		});
-
-		googleIdTokenPayload = ticket.getPayload();
-	} catch (error) {
-		console.log("Google ID Token Verification Failed:", error);
+		tokenInfo = await googleClient.getTokenInfo(payload.accessToken);
+	} catch {
 		throw new AppError(
 			httpStatus.UNAUTHORIZED,
-			"Invalid or expired Google ID token",
+			"Invalid or expired Google access token",
 		);
 	}
 
-	if (!googleIdTokenPayload) {
+	if (tokenInfo.aud !== config.google_client_id) {
 		throw new AppError(
 			httpStatus.UNAUTHORIZED,
-			"Invalid or expired Google ID token",
+			"Google access token was issued for a different client",
 		);
 	}
 
-	if (!googleIdTokenPayload.email) {
-		throw new AppError(httpStatus.BAD_REQUEST, "Google Email not found");
+	try {
+		profile = (
+			await createUserGoogleClient(payload.accessToken).request<{
+				sub?: string;
+				email?: string;
+				email_verified?: boolean;
+				name?: string;
+			}>({
+				url: "https://openidconnect.googleapis.com/v1/userinfo",
+			})
+		).data;
+	} catch {
+		throw new AppError(
+			httpStatus.UNAUTHORIZED,
+			"Unable to retrieve Google account information",
+		);
 	}
 
-	if (!googleIdTokenPayload.name) {
+	const googleId = profile.sub || tokenInfo.user_id || tokenInfo.sub;
+	const email = profile.email?.trim().toLowerCase();
+	const name =
+		profile.name?.trim() || email?.split("@")[0] || "Field Nexus User";
+
+	if (!googleId || !email) {
 		throw new AppError(
-			httpStatus.BAD_REQUEST,
-			"Google Email User Name not found",
+			httpStatus.UNAUTHORIZED,
+			"Google account information is incomplete",
+		);
+	}
+
+	if (profile.email_verified !== true) {
+		throw new AppError(
+			httpStatus.UNAUTHORIZED,
+			"Google email address is not verified",
 		);
 	}
 
 	const ifCustomerExistsWithGoogleAuth = await prisma.user.findUnique({
 		where: {
-			email: googleIdTokenPayload.email,
+			email,
 			role: Role.CUSTOMER,
-			googleId: googleIdTokenPayload.sub,
+			googleId,
 		},
 	});
 
@@ -545,7 +581,7 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
 	if (!ifCustomerExistsWithGoogleAuth) {
 		const ifCustomerExistsWithCredentials = await prisma.user.findUnique({
 			where: {
-				email: googleIdTokenPayload.email,
+				email,
 				role: Role.CUSTOMER,
 				authProvider: AuthProvider.CREDENTIAL,
 			},
@@ -575,7 +611,7 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
 					id: ifCustomerExistsWithCredentials.id,
 				},
 				data: {
-					googleId: googleIdTokenPayload.sub,
+					googleId,
 				},
 			});
 
@@ -601,16 +637,16 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
 			// Google Register Customer
 			user = await prisma.user.create({
 				data: {
-					name: googleIdTokenPayload.name,
-					email: googleIdTokenPayload.email,
+					name,
+					email,
 					role: Role.CUSTOMER,
-					googleId: googleIdTokenPayload.sub,
+					googleId,
 					authProvider: AuthProvider.GOOGLE,
 					emailVerified: true,
 					customer: {
 						create: {
-							name: googleIdTokenPayload.name,
-							email: googleIdTokenPayload.email,
+							name,
+							email,
 						},
 					},
 				},

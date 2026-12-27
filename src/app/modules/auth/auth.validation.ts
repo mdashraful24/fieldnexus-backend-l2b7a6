@@ -55,6 +55,14 @@ const UserLoginZodSchema = z.object({
 	password,
 });
 
+const GoogleLoginZodSchema = z.object({
+	accessToken: z
+		.string("Google access token is required.")
+		.trim()
+		.min(1, "Google access token is required.")
+		.max(10000, "Google access token is too long."),
+});
+
 const ForgotPassword = z.object({
 	email: z.string().email("Not a valid email address"),
 });
@@ -70,6 +78,7 @@ export const userAuthValidation = {
 	EmailVerificationZodSchema,
 	ResendRegistrationOtpZodSchema,
 	UserLoginZodSchema,
+	GoogleLoginZodSchema,
 	ForgotPassword,
 	ResetPassword,
 };
